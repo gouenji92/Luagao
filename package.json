@@ -1,0 +1,35 @@
+{
+  "name": "luagao-st25",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hệ thống cảm biến, dữ liệu ảnh và AI sản xuất lúa ST25 gắn với mô hình truy xuất 'Hạt gạo tôi trồng' — xã Đồng Tiến, tỉnh Hà Tĩnh",
+  "scripts": {
+    "ops": "node server/serve.mjs",
+    "ops:init": "powershell.exe -NoProfile -File server/init.ps1",
+    "ops:pg-test": "powershell.exe -NoProfile -File tests/verify-postgres.ps1",
+    "dev": "next dev -p 3005",
+    "build": "next build",
+    "build:hosting": "node -e \"require('child_process').execSync('npx next build', { stdio: 'inherit', env: { ...process.env, STATIC_EXPORT: '1' } })\"",
+    "start": "next start -p 3005",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/duty-rbac.test.mjs tests/lora-protocol.test.mjs tests/shop.test.mjs tests/ops.test.mjs tests/demo-ops-store.test.mjs"
+  },
+  "dependencies": {
+    "@types/three": "^0.187.0",
+    "firebase": "^13.5.0",
+    "lucide-react": "^0.511.0",
+    "next": "^15.3.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.8",
+    "@types/node": "^22.15.29",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "postcss": "^8.5.4",
+    "tailwindcss": "^4.1.8",
+    "typescript": "^5.8.3"
+  }
+}

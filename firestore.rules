@@ -1,0 +1,90 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function device(gw) {
+      return request.auth != null &&
+        get(/databases/$(database)/documents/loraGateways/$(gw)).data.deviceUid == request.auth.uid &&
+        get(/databases/$(database)/documents/loraGateways/$(gw)).data.enabled == true;
+    }
+    function viewer() {
+      return request.auth != null &&
+        exists(/databases/$(database)/documents/loraViewers/$(request.auth.uid));
+    }
+    function validFrame(d) {
+      return d.nodeId is int && d.nodeId >= 1 && d.nodeId <= 4 &&
+        d.rawFrame is string && d.rawFrame.size() <= 256 &&
+        d.rawFrame.matches('WEB_DATA,NODE' + ['1,A','2,B','3,C','4,D'][d.nodeId - 1] +
+          '(,-?[0-9]+([.][0-9]+)?){9}');
+    }
+    match /loraGateways/{gw}/loraReceipts/{event} {
+      allow create: if device(gw) && event.matches('[A-Za-z0-9][A-Za-z0-9_-]{0,63}') &&
+        request.resource.data.keys().hasOnly(['nodeId','rawFrame','measuredAt','receivedAt']) &&
+        validFrame(request.resource.data) && request.resource.data.receivedAt == request.time &&
+        request.resource.data.measuredAt is timestamp &&
+        request.resource.data.measuredAt <= request.time + duration.value(5, 'm');
+      allow list: if gw == 'GW01' && request.query.limit <= 100;
+      allow get: if device(gw);
+    }
+    match /{parent=**}/loraReceipts/{event} {
+      allow get: if viewer();
+      allow list: if viewer() && request.query.limit <= 100;
+    }
+    function shopUser() {
+      return request.auth != null && request.auth.token.firebase.sign_in_provider == 'password';
+    }
+    function shopSeller(uid) {
+      return get(/databases/$(database)/documents/shopSellers/$(uid)).data;
+    }
+    function shopText(value, max) {
+      return value is string && value.size() <= max && value.matches('.*\\S.*');
+    }
+    match /shopSellers/{uid} {
+      allow get: if shopUser() && request.auth.uid == uid;
+    }
+    function validProduct(p) {
+      let seller = shopSeller(request.auth.uid);
+      return seller.enabled == true && p.seller == request.auth.uid && p.brand == seller.name &&
+        p.keys().hasOnly(['seller','brand','name','description','price','unit','active','image']) &&
+        shopText(p.name, 100) && shopText(p.unit, 24) &&
+        p.description is string && p.description.size() <= 800 &&
+        p.price is int && p.price > 0 && p.price <= 1000000000 && p.active is bool &&
+        p.image is string && p.image.size() <= 65000 &&
+        (p.image == '' || p.image.matches('data:image/jpeg;base64,[a-zA-Z0-9+/]+=*'));
+    }
+    match /shopProducts/{id} {
+      allow get, list: if resource.data.active == true || (shopUser() && resource.data.seller == request.auth.uid);
+      allow create: if shopUser() && id.matches('[a-zA-Z0-9]{20}') && validProduct(request.resource.data);
+      allow update: if shopUser() && resource.data.seller == request.auth.uid && validProduct(request.resource.data);
+    }
+    function validShopLine(item, order) {
+      let product = get(/databases/$(database)/documents/shopProducts/$(item.id)).data;
+      return item.keys().hasOnly(['id','name','unit','price','qty']) &&
+        item.id is string && item.id.matches('[a-zA-Z0-9]{20}') &&
+        item.qty is int && item.qty >= 1 && item.qty <= 999 &&
+        product.active == true && product.seller == order.seller && product.brand == order.brand &&
+        product.price == item.price && product.name == item.name && product.unit == item.unit;
+    }
+    function validShopOrder(o) {
+      let n = o.items.size();
+      return o.keys().hasOnly(['buyer','seller','brand','customer','phone','address','created','state','items']) &&
+        o.buyer == request.auth.uid && o.seller != o.buyer &&
+        o.seller is string && o.seller.matches('[a-zA-Z0-9_-]{1,128}') &&
+        shopSeller(o.seller).enabled == true && o.brand == shopSeller(o.seller).name &&
+        o.state == 'pending' && o.created == request.time && shopText(o.customer,80) &&
+        o.phone is string && o.phone.matches('0[0-9]{9}') && shopText(o.address,240) &&
+        o.items is list && n >= 1 && n <= 6 &&
+        validShopLine(o.items[0],o) && (n < 2 || validShopLine(o.items[1],o)) &&
+        (n < 3 || validShopLine(o.items[2],o)) && (n < 4 || validShopLine(o.items[3],o)) &&
+        (n < 5 || validShopLine(o.items[4],o)) && (n < 6 || validShopLine(o.items[5],o));
+    }
+    match /shopOrders/{id} {
+      allow create: if shopUser() && validShopOrder(request.resource.data);
+      allow get, list: if shopUser() && (resource.data.buyer == request.auth.uid ||
+        (resource.data.seller == request.auth.uid && shopSeller(request.auth.uid).enabled == true));
+      allow update: if shopUser() && resource.data.seller == request.auth.uid &&
+        shopSeller(request.auth.uid).enabled == true && resource.data.state == 'pending' &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state']) &&
+        request.resource.data.state in ['confirmed','declined'];
+    }
+  }
+}

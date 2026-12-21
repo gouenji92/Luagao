@@ -1,0 +1,625 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 780" width="1240" height="780" role="img" aria-labelledby="title desc">
+  <title id="title">Bản vẽ bố trí phần cứng Vali Demo AIoT Lúa ST25 Đồng Tiến (500 × 400 × 150 mm)</title>
+  <desc id="desc">Bản vẽ kỹ thuật 2D gồm nắp trên 500×400×45 mm chứa màn hình cảm ứng 10.1-11 inch, mặt cắt đứng chiều cao 150 mm và khay đáy Mica CNC 470×370 mm bố trí nguồn, ESP32 Master Gateway, LoRa E32, 2-4 Slave Node, 8 cảm biến, Camera, Quạt, Relay trạng thái và vùng mẫu ẩm AWD chống tràn.</desc>
+
+  <defs>
+    <!-- Subtle technical blueprint grid -->
+    <pattern id="grid-sm" width="13" height="13" patternUnits="userSpaceOnUse">
+      <path d="M 13 0 L 0 0 0 13" fill="none" stroke="#E2E8F0" stroke-width="0.6"/>
+    </pattern>
+    <pattern id="grid-lg" width="65" height="65" patternUnits="userSpaceOnUse">
+      <rect width="65" height="65" fill="url(#grid-sm)"/>
+      <path d="M 65 0 L 0 0 0 65" fill="none" stroke="#CBD5E1" stroke-width="0.9"/>
+    </pattern>
+    <!-- Wet zone hatch pattern -->
+    <pattern id="wet-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#0EA5E9" stroke-width="1" stroke-opacity="0.18"/>
+    </pattern>
+    <!-- Dimension arrowheads -->
+    <marker id="arr-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 2 L 2 5 L 8 8 Z" fill="#0F172A"/>
+    </marker>
+    <marker id="arr-end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 2 2 L 8 5 L 2 8 Z" fill="#0F172A"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 2 2 L 8 5 L 2 8 Z" fill="#2563EB"/>
+    </marker>
+    <style>
+      text { font-family: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif; }
+      .mono { font-family: "Consolas", "Courier New", monospace; font-variant-numeric: tabular-nums; }
+      .h-title { font-size: 16px; font-weight: 700; fill: #FFFFFF; }
+      .h-sub { font-size: 10.5px; fill: #D1FAE5; }
+      .sec-title { font-size: 12.5px; font-weight: 700; fill: #064E3B; }
+      .sec-sub { font-size: 9.5px; fill: #475569; }
+      .dim-txt { font-size: 10.5px; font-weight: 700; fill: #0F172A; font-variant-numeric: tabular-nums; }
+      .tick-txt { font-size: 8.5px; fill: #64748B; font-variant-numeric: tabular-nums; }
+      .blk-title { font-size: 10px; font-weight: 700; fill: #0F172A; }
+      .blk-title-em { font-size: 10px; font-weight: 700; fill: #064E3B; }
+      .blk-sub { font-size: 8.5px; fill: #334155; }
+      .blk-mini { font-size: 8px; fill: #475569; }
+      .coord { font-size: 7.8px; font-weight: 600; fill: #64748B; font-family: "Consolas", monospace; }
+      .warn-txt { font-size: 7.8px; font-weight: 700; fill: #991B1B; }
+      .leg-title { font-size: 10px; font-weight: 700; fill: #064E3B; }
+      .leg-txt { font-size: 9px; fill: #1E293B; }
+    </style>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="1240" height="780" fill="#F8FAFC"/>
+  <rect x="14" y="14" width="1212" height="752" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.4"/>
+
+  <!-- Top Engineering Header -->
+  <rect x="14" y="14" width="1212" height="54" rx="7" fill="#064E3B"/>
+  <rect x="14" y="54" width="1212" height="14" fill="#064E3B"/>
+  <text x="32" y="37" class="h-title">BẢN VẼ BỐ TRÍ PHẦN CỨNG — VALI DEMO AIoT LÚA ST25 ĐỒNG TIẾN (500 × 400 × 150 mm)</text>
+  <text x="32" y="54" class="h-sub">Thiết kế cơ-điện sẵn sàng gia công CNC · ESP32 Master Gateway (0x0001) + LoRa E32 CH 0x17 + 2–4 Slave Node + 8 Cảm biến (9 thông số) + Camera + Mô hình AWD</text>
+  <rect x="1040" y="23" width="170" height="36" rx="4" fill="#047857" stroke="#6EE7B7" stroke-width="1"/>
+  <text x="1125" y="38" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF" class="mono">MÃ BV: LG-VALI-01</text>
+  <text x="1125" y="52" text-anchor="middle" font-size="8.5" fill="#D1FAE5" class="mono">ĐƠN VỊ: mm · REV 1.0</text>
+
+  <!-- ======================================================================= -->
+  <!-- LEFT PANEL: TOP LID (500 x 400 x 45 mm) — Scale 0.80 px/mm (400x320 px) -->
+  <!-- ======================================================================= -->
+  <g id="panel-lid">
+    <text x="32" y="88" class="sec-title">1. NẮP TRÊN VALI (500 × 400 × 45 mm)</text>
+    <text x="32" y="101" class="sec-sub">Tỷ lệ 1 : 1,25 (0,80 px/mm) · Màn hình 10.1"–11" + rãnh gập ăng-ten + ống gen cáp</text>
+
+    <!-- Dimension Lines: Width 500 mm -->
+    <line x1="68" y1="114" x2="468" y2="114" stroke="#0F172A" stroke-width="1" marker-start="url(#arr-start)" marker-end="url(#arr-end)"/>
+    <line x1="68" y1="108" x2="68" y2="124" stroke="#64748B" stroke-width="0.8"/>
+    <line x1="468" y1="108" x2="468" y2="124" stroke="#64748B" stroke-width="0.8"/>
+    <rect x="234" y="105" width="68" height="16" fill="#FFFFFF"/>
+    <text x="268" y="117" text-anchor="middle" class="dim-txt">500 mm</text>
+
+    <!-- Dimension Lines: Depth 400 mm -->
+    <line x1="50" y1="128" x2="50" y2="448" stroke="#0F172A" stroke-width="1" marker-start="url(#arr-start)" marker-end="url(#arr-end)"/>
+    <line x1="44" y1="128" x2="62" y2="128" stroke="#64748B" stroke-width="0.8"/>
+    <line x1="44" y1="448" x2="62" y2="448" stroke="#64748B" stroke-width="0.8"/>
+    <rect x="30" y="274" width="38" height="28" fill="#FFFFFF"/>
+    <text x="49" y="286" text-anchor="middle" class="dim-txt">400</text>
+    <text x="49" y="297" text-anchor="middle" font-size="8.5" fill="#475569">mm</text>
+
+    <!-- Outer Lid Shell (500x400 mm -> 400x320 px at x=68, y=128) -->
+    <rect x="68" y="128" width="400" height="320" rx="14" fill="#E2E8F0" stroke="#0F172A" stroke-width="2"/>
+    <!-- Inner EVA Protective Lining (wall 16px = 20 mm) -->
+    <rect x="82" y="142" width="372" height="292" rx="9" fill="#F1F5F9" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="92" y="156" font-size="8.5" font-weight="600" fill="#475569">Lớp xốp EVA chống sốc dày 20 mm + khung gá nhôm CNC cố định màn hình</text>
+
+    <!-- Foldable LoRa Antenna Recess (Top-Left inside lid) -->
+    <rect x="92" y="168" width="42" height="178" rx="6" fill="#ECFDF5" stroke="#047857" stroke-width="1.3" stroke-dasharray="3 2"/>
+    <!-- Stylized antenna icon inside recess -->
+    <rect x="108" y="182" width="10" height="110" rx="4" fill="#334155"/>
+    <circle cx="113" cy="296" r="7" fill="#047857"/>
+    <text x="113" y="317" text-anchor="middle" font-size="7.8" font-weight="700" fill="#064E3B">Rãnh gập</text>
+    <text x="113" y="328" text-anchor="middle" font-size="7.5" fill="#065F46">Ăng-ten</text>
+    <text x="113" y="339" text-anchor="middle" font-size="7.2" fill="#047857">433 MHz</text>
+
+    <!-- Touchscreen / Tablet 10.1"-11" Frame (290x190 mm outer mount -> 232x152 px; positioned nicely) -->
+    <rect x="148" y="168" width="292" height="184" rx="8" fill="#0F172A" stroke="#1E293B" stroke-width="2"/>
+    <!-- Screen Active Display Area -->
+    <rect x="160" y="180" width="268" height="160" rx="4" fill="#FFFFFF" stroke="#334155" stroke-width="1"/>
+    <!-- Miniature Web Monitor UI inside Tablet -->
+    <rect x="160" y="180" width="268" height="22" rx="3" fill="#064E3B"/>
+    <text x="168" y="194" font-size="8.5" font-weight="700" fill="#FFFFFF">ST25 ĐỒNG TIẾN · WEB MONITOR &amp; ĐIỀU HÀNH</text>
+    <!-- Mini sidebar -->
+    <rect x="160" y="202" width="32" height="138" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="0.8"/>
+    <rect x="167" y="212" width="18" height="10" rx="2" fill="#047857"/>
+    <rect x="167" y="228" width="18" height="10" rx="2" fill="#94A3B8"/>
+    <rect x="167" y="244" width="18" height="10" rx="2" fill="#94A3B8"/>
+    <rect x="167" y="260" width="18" height="10" rx="2" fill="#94A3B8"/>
+    <!-- Mini 3D map & sensor tiles -->
+    <rect x="198" y="208" width="128" height="72" rx="3" fill="#ECFDF5" stroke="#10B981" stroke-width="0.9"/>
+    <text x="262" y="224" text-anchor="middle" font-size="8" font-weight="700" fill="#064E3B">Bản đồ 3D 5,0 ha (55 ô)</text>
+    <text x="262" y="238" text-anchor="middle" font-size="7.5" fill="#047857">Khu A · TN · Khu B · Khu C</text>
+    <rect x="208" y="247" width="108" height="24" rx="2" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="0.8"/>
+    <text x="262" y="262" text-anchor="middle" font-size="7.5" fill="#065F46" class="mono">AWD: -12.5 cm · pH 6.3</text>
+    <!-- Mini Camera feed tile -->
+    <rect x="332" y="208" width="88" height="72" rx="3" fill="#EFF6FF" stroke="#3B82F6" stroke-width="0.9"/>
+    <text x="376" y="225" text-anchor="middle" font-size="8" font-weight="700" fill="#1D4ED8">Camera Ô A01</text>
+    <circle cx="376" cy="249" r="14" fill="#DBEAFE" stroke="#2563EB" stroke-width="1"/>
+    <circle cx="376" cy="249" r="6" fill="#2563EB"/>
+    <text x="376" y="274" text-anchor="middle" font-size="7" fill="#1E40AF">Ảnh lá ST25 · QR</text>
+    <!-- Mini Bottom Chart & 9-Sensor Strip -->
+    <rect x="198" y="286" width="222" height="46" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.8"/>
+    <text x="206" y="299" font-size="7.5" font-weight="700" fill="#334155">LoRa GW01 (NODE1..4 · 9 thông số thời gian thực)</text>
+    <polyline points="208,324 235,316 262,320 290,310 320,315 352,306 385,312 412,305" fill="none" stroke="#047857" stroke-width="1.5"/>
+    <polyline points="208,327 235,323 262,326 290,321 320,324 352,319 385,322 412,318" fill="none" stroke="#D97706" stroke-width="1.2"/>
+
+    <!-- Cable Routing through Hinge with Protective Braided Sleeve (routed cleanly left of captions) -->
+    <path d="M 166 352 L 166 396 L 268 396 L 268 456" fill="none" stroke="#2563EB" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 166 352 L 166 396 L 268 396 L 268 456" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="3 3" stroke-linejoin="round"/>
+
+    <!-- Mounting Spec Callout under screen (clear right of cable drop at x=166) -->
+    <text x="308" y="368" text-anchor="middle" font-size="9" font-weight="700" fill="#0F172A">Màn hình cảm ứng / Tablet 10.1"–11" (≈ 260 × 170 mm)</text>
+    <text x="308" y="381" text-anchor="middle" font-size="8.2" fill="#475569">Kẹp giữ 4 góc đệm cao su · Góc mở bản lề 105° ổn định</text>
+
+    <rect x="246" y="405" width="44" height="32" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.2"/>
+    <text x="268" y="419" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1E3A8A">Ống gen</text>
+    <text x="268" y="430" text-anchor="middle" font-size="7.2" fill="#1E40AF">bảo vệ cáp</text>
+
+    <!-- Hinges (Bottom edge of lid) -->
+    <rect x="112" y="438" width="54" height="14" rx="2" fill="#334155" stroke="#0F172A" stroke-width="1"/>
+    <text x="139" y="448" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FFFFFF">BẢN LỀ 1</text>
+    <rect x="370" y="438" width="54" height="14" rx="2" fill="#334155" stroke="#0F172A" stroke-width="1"/>
+    <text x="397" y="448" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FFFFFF">BẢN LỀ 2</text>
+
+    <text x="298" y="421" font-size="8.2" font-weight="600" fill="#1D4ED8">Cáp HDMI / USB-C + Nguồn 5V</text>
+    <text x="298" y="433" font-size="7.8" fill="#475569">Luồn xuyên bản lề → Master &amp; Nguồn</text>
+  </g>
+
+  <!-- ======================================================================= -->
+  <!-- LEFT-BOTTOM PANEL: SIDE CROSS-SECTION (TOTAL HEIGHT 150 mm)             -->
+  <!-- ======================================================================= -->
+  <g id="panel-section">
+    <text x="32" y="482" class="sec-title">2. MẶT CẮT ĐỨNG VALI — PHÂN BỔ CHIỀU CAO 150 mm</text>
+    <text x="32" y="495" class="sec-sub">Cân đối khoang nguồn/pin ở đáy (hạ trọng tâm) · Tách ẩm bằng vách Mica cao 25 mm</text>
+
+    <!-- Total Height 150 mm Dimension (Left) -->
+    <line x1="50" y1="508" x2="50" y2="616" stroke="#0F172A" stroke-width="1" marker-start="url(#arr-start)" marker-end="url(#arr-end)"/>
+    <line x1="44" y1="508" x2="64" y2="508" stroke="#64748B" stroke-width="0.8"/>
+    <line x1="44" y1="616" x2="64" y2="616" stroke="#64748B" stroke-width="0.8"/>
+    <rect x="28" y="551" width="42" height="22" fill="#FFFFFF"/>
+    <text x="49" y="562" text-anchor="middle" class="dim-txt">150</text>
+    <text x="49" y="571" text-anchor="middle" font-size="7.8" fill="#475569">mm</text>
+
+    <!-- Lid Cross Section (45 mm -> 32 px: y=508..540) -->
+    <rect x="68" y="508" width="398" height="32" rx="5" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.5"/>
+    <rect x="110" y="516" width="240" height="16" rx="2" fill="#0F172A"/>
+    <text x="230" y="527" text-anchor="middle" font-size="8" font-weight="700" fill="#FFFFFF">Màn hình cảm ứng 10.1"–11" + Đệm EVA</text>
+    <text x="474" y="527" font-size="8.5" font-weight="700" fill="#0F172A">Nắp: 45 mm</text>
+
+    <!-- Base Shell Cross Section (105 mm -> 76 px: y=540..616) -->
+    <rect x="68" y="540" width="398" height="76" rx="5" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.5"/>
+    <!-- Upper component clearance (55 mm -> 38 px: y=542..580) -->
+    <rect x="82" y="554" width="68" height="24" rx="2" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+    <text x="116" y="569" text-anchor="middle" font-size="7.5" font-weight="700" fill="#92400E">Buck / Domino</text>
+
+    <rect x="160" y="556" width="84" height="22" rx="2" fill="#DBEAFE" stroke="#2563EB" stroke-width="1"/>
+    <text x="202" y="570" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1E40AF">ESP32 + LoRa</text>
+
+    <rect x="254" y="558" width="66" height="20" rx="2" fill="#ECFDF5" stroke="#047857" stroke-width="1"/>
+    <text x="287" y="571" text-anchor="middle" font-size="7.5" font-weight="700" fill="#065F46">Cảm biến</text>
+
+    <!-- Wet zone barrier (25 mm high) + sample cup -->
+    <rect x="334" y="552" width="120" height="26" rx="2" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.4"/>
+    <text x="394" y="564" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0369A1">Vùng mẫu ẩm</text>
+    <text x="394" y="574" text-anchor="middle" font-size="7" fill="#0284C7">Vách chắn 25 mm</text>
+
+    <!-- 5 mm CNC Mica Plate (y=578..583) -->
+    <rect x="74" y="578" width="386" height="6" fill="#A7F3D0" stroke="#047857" stroke-width="1"/>
+    <!-- Brass M3 Standoffs (15 mm -> 11 px: y=584..595) -->
+    <rect x="82" y="584" width="5" height="12" fill="#D97706"/>
+    <rect x="264" y="584" width="5" height="12" fill="#D97706"/>
+    <rect x="447" y="584" width="5" height="12" fill="#D97706"/>
+    <text x="176" y="593" text-anchor="middle" font-size="7.2" font-weight="600" fill="#475569">Khoang đi dây ngầm · Trụ đồng M3 cao 15 mm</text>
+
+    <!-- Bottom Compartment (30 mm -> 20 px: y=596..614): LiFePO4 12V-6Ah + 12V-5A PSU -->
+    <rect x="76" y="596" width="180" height="17" rx="2" fill="#FEE2E2" stroke="#DC2626" stroke-width="1"/>
+    <text x="166" y="608" text-anchor="middle" font-size="7.5" font-weight="700" fill="#991B1B">Nguồn tổ ong 12V-5A (tầng đáy)</text>
+    <rect x="266" y="596" width="190" height="17" rx="2" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1"/>
+    <text x="361" y="608" text-anchor="middle" font-size="7.5" font-weight="700" fill="#854D0E">Pin LiFePO4 12V-6Ah + BMS 4S</text>
+
+    <!-- Right side height breakdown labels -->
+    <text x="474" y="567" font-size="8" fill="#334155">Linh kiện: ≤55 mm</text>
+    <text x="474" y="583" font-size="8" font-weight="700" fill="#047857">Mica: 5 mm</text>
+    <text x="474" y="595" font-size="8" fill="#B45309">Trụ M3: 15 mm</text>
+    <text x="474" y="609" font-size="8" fill="#991B1B">Đáy pin: 30 mm</text>
+  </g>
+
+  <!-- ======================================================================= -->
+  <!-- RIGHT PANEL: BASE MICA CNC TRAY (470 x 370 mm) — Scale 1.30 px/mm       -->
+  <!-- Origin (0,0) = (582, 128) | Width = 611 px (582..1193) | Height = 481 px (128..609) -->
+  <!-- ======================================================================= -->
+  <g id="panel-base">
+    <text x="582" y="88" class="sec-title">3. KHAY ĐÁY MICA CNC 5 mm (470 × 370 mm · 8 TRỤ ĐỒNG M3 CAO 15 mm)</text>
+    <text x="582" y="101" class="sec-sub">Tỷ lệ 1 : 0,77 (1,30 px/mm) · Tọa độ (X, Y) tính bằng mm từ góc trên-trái khay Mica · Phân vùng Khô / Ẩm tách biệt</text>
+
+    <!-- Top Dimension Line: 470 mm -->
+    <line x1="582" y1="114" x2="1193" y2="114" stroke="#0F172A" stroke-width="1" marker-start="url(#arr-start)" marker-end="url(#arr-end)"/>
+    <line x1="582" y1="108" x2="582" y2="124" stroke="#64748B" stroke-width="0.8"/>
+    <line x1="1193" y1="108" x2="1193" y2="124" stroke="#64748B" stroke-width="0.8"/>
+    <rect x="850" y="105" width="76" height="16" fill="#FFFFFF"/>
+    <text x="888" y="117" text-anchor="middle" class="dim-txt">470 mm (X)</text>
+
+    <!-- Left Dimension Line: 370 mm -->
+    <line x1="564" y1="128" x2="564" y2="609" stroke="#0F172A" stroke-width="1" marker-start="url(#arr-start)" marker-end="url(#arr-end)"/>
+    <line x1="558" y1="128" x2="576" y2="128" stroke="#64748B" stroke-width="0.8"/>
+    <line x1="558" y1="609" x2="576" y2="609" stroke="#64748B" stroke-width="0.8"/>
+    <rect x="546" y="354" width="34" height="28" fill="#FFFFFF"/>
+    <text x="563" y="366" text-anchor="middle" class="dim-txt">370</text>
+    <text x="563" y="377" text-anchor="middle" font-size="8" fill="#475569">mm (Y)</text>
+
+    <!-- Outer Mica Plate (470 x 370 mm -> 611 x 481 px) -->
+    <rect x="582" y="128" width="611" height="481" rx="10" fill="url(#grid-lg)" stroke="#064E3B" stroke-width="2"/>
+
+    <!-- Ruler Ticks along Top (X: 0..470 mm) -->
+    <g class="tick-txt" text-anchor="middle">
+      <text x="582" y="125">0</text>
+      <text x="712" y="125">100</text>
+      <text x="842" y="125">200</text>
+      <text x="972" y="125">300</text>
+      <text x="1102" y="125">400</text>
+      <text x="1193" y="125">470</text>
+    </g>
+    <!-- Ruler Ticks along Right (Y: 0..370 mm) -->
+    <g class="tick-txt" text-anchor="start">
+      <text x="1197" y="132">0</text>
+      <text x="1197" y="258">100</text>
+      <text x="1197" y="388">200</text>
+      <text x="1197" y="518">300</text>
+      <text x="1197" y="611">370</text>
+    </g>
+
+    <!-- 8 Brass M3 Standoff Mounting Holes (Ø3.2 mm) -->
+    <g fill="#FEF3C7" stroke="#B45309" stroke-width="1.4">
+      <circle cx="592" cy="138" r="4.5"/><circle cx="888" cy="138" r="4.5"/><circle cx="1183" cy="138" r="4.5"/>
+      <circle cx="592" cy="368" r="4.5"/><circle cx="1183" cy="368" r="4.5"/>
+      <circle cx="592" cy="599" r="4.5"/><circle cx="888" cy="599" r="4.5"/><circle cx="1183" cy="599" r="4.5"/>
+    </g>
+
+    <!-- =========================================================== -->
+    <!-- COLOR-CODED WIRING HARNESSES (Drawn in clean 12-16mm lanes) -->
+    <!-- =========================================================== -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <!-- 12V Red Bus: Power Hub -> Cooling Fan & Relay 12V/5V -->
+      <polyline points="839,276 1014,276 1014,320 1024,320" stroke="#DC2626" stroke-width="2.2"/>
+      <!-- 5V Orange Bus: Power Hub -> Master, NODE1, NODE2, Ext NODE3/4, Camera, Fan -->
+      <polyline points="750,287 750,298 960,298 960,287" stroke="#D97706" stroke-width="2"/>
+      <polyline points="750,298 675,298 675,307" stroke="#D97706" stroke-width="2"/>
+      <polyline points="830,298 830,307" stroke="#D97706" stroke-width="2"/>
+      <polyline points="960,298 960,307" stroke="#D97706" stroke-width="2"/>
+      <polyline points="839,240 846,240 846,144 1027,144" stroke="#D97706" stroke-width="1.8" stroke-dasharray="5 2"/>
+      <polyline points="960,430 960,461" stroke="#D97706" stroke-width="2"/>
+      <!-- 3.3V Teal Isolated Bus (LoRa & Analog ref): Power Hub -> Master & Slaves -->
+      <polyline points="736,287 736,293 845,293 845,248 852,248" stroke="#0D9488" stroke-width="1.8"/>
+      <polyline points="736,293 656,293 656,307" stroke="#0D9488" stroke-width="1.8"/>
+      <polyline points="736,293 812,293 812,307" stroke="#0D9488" stroke-width="1.8"/>
+      <!-- RF Coax / LoRa SMA: Antenna -> Master -->
+      <polyline points="625,154 625,142 885,142 885,154" stroke="#2563EB" stroke-width="2.2"/>
+      <!-- Sensor Signal Purple Bus (ADC1 / I2C / 1-Wire): NODE1/NODE2 -> 5 Dry Sensors & Wet Zone -->
+      <polyline points="675,430 675,450" stroke="#7C3AED" stroke-width="2"/>
+      <polyline points="828,430 828,440 760,440 760,450" stroke="#7C3AED" stroke-width="2"/>
+      <polyline points="828,440 1012,440 1012,456 1021,456" stroke="#7C3AED" stroke-width="2"/>
+      <!-- Manual Relay Control Indicator -> AWD Demo Tube (Red dashed) -->
+      <polyline points="1098,380 1098,396" stroke="#DC2626" stroke-width="2" stroke-dasharray="3 2"/>
+    </g>
+
+    <!-- =========================================================== -->
+    <!-- BLOCK 1: LoRa 433 MHz SMA Antenna Bulkhead (X:16..50, Y:20..58) -->
+    <!-- px: x=603..647 (w=44), y=154..203 (h=49) -->
+    <!-- =========================================================== -->
+    <g id="blk-antenna">
+      <rect x="603" y="154" width="44" height="49" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+      <circle cx="625" cy="171" r="9" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.5"/>
+      <circle cx="625" cy="171" r="3" fill="#1D4ED8"/>
+      <text x="625" y="191" text-anchor="middle" font-size="8" font-weight="700" fill="#1E3A8A">SMA</text>
+      <text x="625" y="200" text-anchor="middle" font-size="7" fill="#2563EB">433MHz</text>
+    </g>
+
+    <!-- =========================================================== -->
+    <!-- BLOCK 2: Central Power Hub (X:58..198, Y:20..122)           -->
+    <!-- px: x=657..839 (w=182), y=154..287 (h=133)                  -->
+    <!-- =========================================================== -->
+    <g id="blk-power">
+      <rect x="657" y="154" width="182" height="133" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+      <rect x="657" y="154" width="182" height="20" rx="5" fill="#FEF3C7"/>
+      <text x="664" y="167" class="blk-title" fill="#92400E">CỤM NGUỒN TRUNG TÂM</text>
+      <text x="833" y="167" text-anchor="end" class="coord">(58,20)</text>
+
+      <!-- Sub-block: IEC C14 + Fuse 5A -->
+      <rect x="664" y="180" width="80" height="46" rx="4" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.1"/>
+      <text x="704" y="195" text-anchor="middle" font-size="8.2" font-weight="700" fill="#991B1B">IEC C14 220V</text>
+      <text x="704" y="207" text-anchor="middle" font-size="7.5" fill="#7F1D1D">Công tắc</text>
+      <text x="704" y="218" text-anchor="middle" font-size="7.5" fill="#7F1D1D">+ Cầu chì 5A</text>
+
+      <!-- Sub-block: 12V-5A PSU / LiFePO4 Switch -->
+      <rect x="750" y="180" width="82" height="46" rx="4" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.1"/>
+      <text x="791" y="195" text-anchor="middle" font-size="8.2" font-weight="700" fill="#9A3412">12V-5A / Pin</text>
+      <text x="791" y="207" text-anchor="middle" font-size="7.5" fill="#7C2D12">LiFePO4 6Ah</text>
+      <text x="791" y="218" text-anchor="middle" font-size="7.2" fill="#7C2D12">(Tầng đáy · SS54)</text>
+
+      <!-- Sub-block: Buck 5V-3A & Isolated 3.3V-2A -->
+      <rect x="664" y="232" width="96" height="48" rx="4" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.1"/>
+      <text x="712" y="246" text-anchor="middle" font-size="8.2" font-weight="700" fill="#115E59">Buck 5V-3A</text>
+      <text x="712" y="258" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F766E">&amp; 3.3V-2A riêng</text>
+      <text x="712" y="271" text-anchor="middle" font-size="7.2" fill="#134E4A">Tách LoRa &amp; Analog</text>
+
+      <!-- Sub-block: Domino 8P -->
+      <rect x="766" y="232" width="66" height="48" rx="4" fill="#F1F5F9" stroke="#475569" stroke-width="1.1"/>
+      <text x="799" y="247" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">Domino 8P</text>
+      <text x="799" y="260" text-anchor="middle" font-size="7.5" fill="#334155" class="mono">12V · 5V</text>
+      <text x="799" y="272" text-anchor="middle" font-size="7.5" fill="#334155" class="mono">3.3V · GND</text>
+    </g>
+
+    <!-- =========================================================== -->
+    <!-- BLOCK 3: ESP32 Master Gateway (X:208..330, Y:20..122)       -->
+    <!-- px: x=852..1011 (w=159), y=154..287 (h=133)                 -->
+    <!-- =========================================================== -->
+    <g id="blk-master">
+      <rect x="852" y="154" width="159" height="133" rx="6" fill="#ECFDF5" stroke="#047857" stroke-width="1.8"/>
+      <rect x="852" y="154" width="159" height="20" rx="5" fill="#064E3B"/>
+      <text x="860" y="167" font-size="9.2" font-weight="700" fill="#FFFFFF">ESP32 MASTER (0x0001)</text>
+
+      <!-- Internal chip & LoRa E32 representation -->
+      <rect x="860" y="180" width="76" height="42" rx="3" fill="#FFFFFF" stroke="#047857" stroke-width="1"/>
+      <text x="898" y="196" text-anchor="middle" font-size="8.2" font-weight="700" fill="#064E3B">ESP32 WROOM</text>
+      <text x="898" y="208" text-anchor="middle" font-size="7.4" fill="#334155">Wi-Fi 2.4 GHz</text>
+      <text x="898" y="218" text-anchor="middle" font-size="7.4" fill="#334155">USB-C 9600 bps</text>
+
+      <rect x="942" y="180" width="61" height="42" rx="3" fill="#DBEAFE" stroke="#2563EB" stroke-width="1"/>
+      <text x="972" y="196" text-anchor="middle" font-size="8" font-weight="700" fill="#1E3A8A">E32-433T20D</text>
+      <text x="972" y="208" text-anchor="middle" font-size="7.4" fill="#1D4ED8">CH 0x17</text>
+      <text x="972" y="218" text-anchor="middle" font-size="7.2" fill="#1E40AF">Fixed TX</text>
+
+      <text x="860" y="238" class="blk-sub" font-weight="700">UART2: RX=GPIO16 · TX=GPIO17</text>
+      <text x="860" y="251" class="blk-sub">M0=25 · M1=26 · AUX=27</text>
+      <text x="860" y="264" class="blk-sub" fill="#047857">Cổng USB-C → Nắp trên / Laptop</text>
+      <text x="860" y="279" class="coord">(208,20) · 122 × 102 mm</text>
+    </g>
+
+    <!-- =========================================================== -->
+    <!-- BLOCK 4: Observation Camera Module (X:342..454, Y:20..102)  -->
+    <!-- px: x=1027..1172 (w=145), y=154..261 (h=107)                -->
+    <!-- =========================================================== -->
+    <g id="blk-camera">
+      <rect x="1027" y="154" width="145" height="107" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+      <rect x="1027" y="154" width="145" height="20" rx="5" fill="#DBEAFE"/>
+      <text x="1034" y="167" class="blk-title" fill="#1E3A8A">CAMERA QUAN SÁT</text>
+
+      <!-- Camera Lens Icon -->
+      <circle cx="1055" cy="204" r="18" fill="#1E293B" stroke="#3B82F6" stroke-width="1.5"/>
+      <circle cx="1055" cy="204" r="9" fill="#3B82F6"/>
+      <circle cx="1052" cy="201" r="3" fill="#DBEAFE"/>
+
+      <text x="1080" y="193" font-size="8.5" font-weight="700" fill="#0F172A">ESP32-CAM /</text>
+      <text x="1080" y="205" font-size="8.5" font-weight="700" fill="#0F172A">USB Cam rộng</text>
+      <text x="1080" y="218" class="blk-mini">Giá xoay mini 360°</text>
+      <text x="1034" y="239" class="blk-sub">Demo bật/thêm cam theo ô</text>
+      <text x="1034" y="253" class="coord">(342,20) · 112 × 82 mm · 5V</text>
+    </g>
+
+    <!-- =========================================================== -->
+    <!-- BLOCK 5: ESP32 SLAVE NODE1 (X:18..126, Y:138..232)          -->
+    <!-- px: x=605..746 (w=141), y=307..430 (h=123)                  -->
+    <!-- =========================================================== -->
+    <g id="blk-node1">
+      <rect x="605" y="307" width="141" height="123" rx="6" fill="#F8FAFC" stroke="#0F766E" stroke-width="1.6"/>
+      <rect x="605" y="307" width="141" height="20" rx="5" fill="#CCFBF1"/>
+      <text x="612" y="320" class="blk-title-em">SLAVE NODE1 (0x0011)</text>
+
+      <text x="612" y="338" font-size="8.5" font-weight="700" fill="#0F172A">Khu A · Lệnh 'a' → Đáp 'A'</text>
+      <text x="612" y="352" class="blk-sub">ESP32 + E32-433T20D</text>
+      <text x="612" y="365" class="blk-sub">UART2 16/17 · M0/M1/AUX</text>
+      <rect x="612" y="373" width="127" height="22" rx="3" fill="#F3E8FF" stroke="#7C3AED" stroke-width="0.9"/>
+      <text x="675" y="387" text-anchor="middle" font-size="7.8" font-weight="700" fill="#5B21B6">Chia áp ADC1 (5V→3.3V)</text>
+      <text x="612" y="408" class="blk-mini">Đọc 5 cảm biến khô + GX12</text>
+      <text x="612" y="422" class="coord">(18,138) · 108 × 94 mm</text>
+    </g>
+
+    <!-- =========================================================== -->
+    <!-- BLOCK 6: ESP32 SLAVE NODE2 (X:136..244, Y:138..232)         -->
+    <!-- px: x=759..899 (w=140), y=307..430 (h=123)                  -->
+    <!-- =========================================================== -->
+    <g id="blk-node2">
+      <rect x="759" y="307" width="140" height="123" rx="6" fill="#F8FAFC" stroke="#0F766E" stroke-width="1.6"/>
+      <rect x="759" y="307" width="140" height="20" rx="5" fill="#CCFBF1"/>
+      <text x="766" y="320" class="blk-title-em">SLAVE NODE2 (0x0012)</text>
+
+      <text x="766" y="338" font-size="8.5" font-weight="700" fill="#0F172A">Khu TN · Lệnh 'b' → Đáp 'B'</text>
+      <text x="766" y="352" class="blk-sub">ESP32 + E32-433T20D</text>
+      <text x="766" y="365" class="blk-sub">ADC1: Soil32 · pH33 · UV34</text>
+      <rect x="766" y="373" width="126" height="22" rx="3" fill="#F3E8FF" stroke="#7C3AED" stroke-width="0.9"/>
+      <text x="829" y="387" text-anchor="middle" font-size="7.8" font-weight="700" fill="#5B21B6">1-Wire DS18B20 + GX12</text>
+      <text x="766" y="408" class="blk-mini">Đọc chậu đất, cốc nước &amp; AWD</text>
+      <text x="766" y="422" class="coord">(136,138) · 108 × 94 mm</text>
+    </g>
+
+    <!-- =========================================================== -->
+    <!-- BLOCK 7: Quick-Connect Extension NODE3 & NODE4 (X:254..326) -->
+    <!-- px: x=912..1006 (w=94), y=307..430 (h=123)                  -->
+    <!-- =========================================================== -->
+    <g id="blk-ext">
+      <rect x="912" y="307" width="94" height="123" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.4" stroke-dasharray="4 2"/>
+      <rect x="912" y="307" width="94" height="20" rx="5" fill="#E2E8F0"/>
+      <text x="959" y="320" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0F172A">MỞ RỘNG 3–4</text>
+
+      <circle cx="937" cy="349" r="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+      <text x="937" y="352" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0F766E">N3</text>
+      <circle cx="981" cy="349" r="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+      <text x="981" y="352" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0F766E">N4</text>
+
+      <text x="959" y="376" text-anchor="middle" font-size="8" font-weight="700" fill="#0F172A">NODE3 (0x0013)</text>
+      <text x="959" y="388" text-anchor="middle" font-size="8" font-weight="700" fill="#0F172A">NODE4 (0x0014)</text>
+      <text x="959" y="402" text-anchor="middle" font-size="7.3" fill="#475569">2 cổng GX12-4P</text>
+      <text x="959" y="413" text-anchor="middle" font-size="7.3" fill="#475569">cắm rời ngoài vali</text>
+      <text x="959" y="425" text-anchor="middle" class="coord">(254,138)</text>
+    </g>
+
+    <!-- =========================================================== -->
+    <!-- BLOCK 8: 4-Channel Status Relay (DRY ZONE, X:340..454)      -->
+    <!-- px: x=1024..1172 (w=148), y=276..380 (h=104)                -->
+    <!-- =========================================================== -->
+    <g id="blk-relay">
+      <rect x="1024" y="276" width="148" height="104" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/>
+      <rect x="1024" y="276" width="148" height="20" rx="5" fill="#FEE2E2"/>
+      <text x="1031" y="289" font-size="8.8" font-weight="700" fill="#991B1B">RELAY 4 KÊNH (KHÔ)</text>
+
+      <!-- 4 miniature relay blocks -->
+      <rect x="1033" y="303" width="28" height="24" rx="2" fill="#2563EB" stroke="#1E3A8A" stroke-width="1"/>
+      <text x="1047" y="318" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FFFFFF">K1</text>
+      <rect x="1067" y="303" width="28" height="24" rx="2" fill="#2563EB" stroke="#1E3A8A" stroke-width="1"/>
+      <text x="1081" y="318" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FFFFFF">K2</text>
+      <rect x="1101" y="303" width="28" height="24" rx="2" fill="#2563EB" stroke="#1E3A8A" stroke-width="1"/>
+      <text x="1115" y="318" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FFFFFF">K3</text>
+      <rect x="1135" y="303" width="28" height="24" rx="2" fill="#2563EB" stroke="#1E3A8A" stroke-width="1"/>
+      <text x="1149" y="318" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FFFFFF">K4</text>
+
+      <rect x="1031" y="333" width="134" height="26" rx="3" fill="#FFFFFF" stroke="#DC2626" stroke-width="1"/>
+      <text x="1098" y="344" text-anchor="middle" class="warn-txt">CHỈ KÍCH THỬ THỦ CÔNG</text>
+      <text x="1098" y="355" text-anchor="middle" font-size="7.2" font-weight="700" fill="#B91C1C">THEO LỆNH DUYỆT · CẤM TỰ CHẠY</text>
+      <text x="1031" y="373" class="coord">(340,114) · 114 × 80 mm · LED</text>
+    </g>
+
+    <!-- =========================================================== -->
+    <!-- BLOCK 9: 5 Dry Sensors Array (X:18..252, Y:248..350)        -->
+    <!-- px: x=605..910 (w=305), y=450..583 (h=133)                  -->
+    <!-- =========================================================== -->
+    <g id="blk-sensors">
+      <rect x="605" y="450" width="305" height="133" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/>
+      <rect x="605" y="450" width="305" height="20" rx="5" fill="#EDE9FE"/>
+      <text x="613" y="463" font-size="9" font-weight="700" fill="#5B21B6">CỤM 5 CẢM BIẾN KHÔ (JST / GX12)</text>
+      <text x="904" y="463" text-anchor="end" class="coord">(18,248)</text>
+
+      <!-- 5 sensor cards: x starts 612, width 54, gap 5 -->
+      <!-- Card 1: DHT22 -->
+      <rect x="612" y="478" width="54" height="82" rx="4" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.1"/>
+      <text x="639" y="493" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4C1D95">DHT22</text>
+      <text x="639" y="507" text-anchor="middle" font-size="7.4" fill="#334155">Nhiệt KK</text>
+      <text x="639" y="518" text-anchor="middle" font-size="7.4" fill="#334155">Ẩm KK</text>
+      <text x="639" y="534" text-anchor="middle" font-size="7.3" font-weight="700" fill="#047857" class="mono">GPIO4</text>
+      <text x="639" y="551" text-anchor="middle" font-size="7" fill="#64748B">JST-3P</text>
+
+      <!-- Card 2: BH1750 -->
+      <rect x="671" y="478" width="54" height="82" rx="4" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.1"/>
+      <text x="698" y="493" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4C1D95">BH1750</text>
+      <text x="698" y="507" text-anchor="middle" font-size="7.4" fill="#334155">Ánh sáng</text>
+      <text x="698" y="518" text-anchor="middle" font-size="7.4" fill="#334155">Lux (I2C)</text>
+      <text x="698" y="534" text-anchor="middle" font-size="7.3" font-weight="700" fill="#047857" class="mono">21 / 22</text>
+      <text x="698" y="551" text-anchor="middle" font-size="7" fill="#64748B">JST-4P</text>
+
+      <!-- Card 3: UV -->
+      <rect x="730" y="478" width="54" height="82" rx="4" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.1"/>
+      <text x="757" y="493" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4C1D95">UV</text>
+      <text x="757" y="507" text-anchor="middle" font-size="7.4" fill="#334155">Chỉ số UV</text>
+      <text x="757" y="518" text-anchor="middle" font-size="7.4" fill="#334155">0..20</text>
+      <text x="757" y="534" text-anchor="middle" font-size="7.3" font-weight="700" fill="#047857" class="mono">GPIO34</text>
+      <text x="757" y="551" text-anchor="middle" font-size="7" fill="#64748B">JST-3P</text>
+
+      <!-- Card 4: MQ Gas -->
+      <rect x="789" y="478" width="54" height="82" rx="4" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.1"/>
+      <text x="816" y="493" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4C1D95">MQ Gas</text>
+      <text x="816" y="507" text-anchor="middle" font-size="7.4" fill="#334155">Khí Gas</text>
+      <text x="816" y="518" text-anchor="middle" font-size="7.4" fill="#334155">0..1023</text>
+      <text x="816" y="534" text-anchor="middle" font-size="7.3" font-weight="700" fill="#047857" class="mono">GPIO35</text>
+      <text x="816" y="551" text-anchor="middle" font-size="7" fill="#DC2626">Chia áp</text>
+
+      <!-- Card 5: PM2.5 -->
+      <rect x="848" y="478" width="54" height="82" rx="4" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.1"/>
+      <text x="875" y="493" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4C1D95">PM2.5</text>
+      <text x="875" y="507" text-anchor="middle" font-size="7.4" fill="#334155">Bụi mịn</text>
+      <text x="875" y="518" text-anchor="middle" font-size="7.4" fill="#334155">µg/m³</text>
+      <text x="875" y="534" text-anchor="middle" font-size="7.3" font-weight="700" fill="#047857" class="mono">18 / 36</text>
+      <text x="875" y="551" text-anchor="middle" font-size="7" fill="#64748B">JST-4P</text>
+
+      <text x="613" y="576" class="coord">Kích thước vùng: 234 × 102 mm · Gắn rail tháo nhanh mặt trước</text>
+    </g>
+
+    <!-- =========================================================== -->
+    <!-- BLOCK 10: Cooling Fan 5V/12V + Vent Grille (X:264..326)     -->
+    <!-- px: x=925..1006 (w=81), y=461..583 (h=122)                  -->
+    <!-- =========================================================== -->
+    <g id="blk-fan">
+      <rect x="925" y="461" width="81" height="122" rx="6" fill="#F1F5F9" stroke="#334155" stroke-width="1.5"/>
+      <rect x="925" y="461" width="81" height="19" rx="5" fill="#E2E8F0"/>
+      <text x="965" y="474" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F172A">QUẠT 5V/12V</text>
+
+      <!-- Fan Blades Graphic -->
+      <circle cx="965" cy="515" r="24" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+      <path d="M 965 515 Q 953 495 973 495 Q 976 508 965 515 Z" fill="#94A3B8"/>
+      <path d="M 965 515 Q 985 503 985 523 Q 972 526 965 515 Z" fill="#94A3B8"/>
+      <path d="M 965 515 Q 977 535 957 535 Q 954 522 965 515 Z" fill="#94A3B8"/>
+      <path d="M 965 515 Q 945 527 945 507 Q 958 504 965 515 Z" fill="#94A3B8"/>
+      <circle cx="965" cy="515" r="6" fill="#CBD5E1"/>
+
+      <text x="965" y="553" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">Lưới thông gió</text>
+      <text x="965" y="564" text-anchor="middle" font-size="7.2" fill="#475569">50 × 50 mm</text>
+      <text x="965" y="576" text-anchor="middle" class="coord">(264,256)</text>
+    </g>
+
+    <!-- =========================================================== -->
+    <!-- BLOCK 11: WET DEMO & AWD ZONE (Splash Barrier, X:338..454)  -->
+    <!-- px: x=1021..1172 (w=151), y=396..583 (h=187)                -->
+    <!-- =========================================================== -->
+    <g id="blk-wet">
+      <!-- Outer splash-proof double border (25mm Mica wall + silicon gasket) -->
+      <rect x="1021" y="396" width="151" height="187" rx="7" fill="url(#wet-hatch)" stroke="#0284C7" stroke-width="2.4"/>
+      <rect x="1025" y="400" width="143" height="179" rx="5" fill="none" stroke="#0369A1" stroke-width="0.9" stroke-dasharray="4 2"/>
+      <rect x="1025" y="400" width="143" height="20" rx="4" fill="#0284C7"/>
+      <text x="1096" y="413" text-anchor="middle" font-size="8.4" font-weight="700" fill="#FFFFFF">VÙNG MẪU ẨM (CHỐNG TRÀN)</text>
+
+      <!-- Mini Soil Pot (Ø46 mm) -->
+      <circle cx="1061" cy="456" r="27" fill="#FEF3C7" stroke="#92400E" stroke-width="1.6"/>
+      <text x="1061" y="449" text-anchor="middle" font-size="8" font-weight="700" fill="#78350F">Chậu đất</text>
+      <text x="1061" y="460" text-anchor="middle" font-size="7.4" fill="#92400E">Ẩm đất</text>
+      <text x="1061" y="471" text-anchor="middle" font-size="7.2" font-weight="700" fill="#047857" class="mono">GPIO32</text>
+
+      <!-- Spill-proof Water Sample Cup (Ø46 mm) -->
+      <circle cx="1132" cy="456" r="27" fill="#E0F2FE" stroke="#0369A1" stroke-width="1.6"/>
+      <text x="1132" y="449" text-anchor="middle" font-size="8" font-weight="700" fill="#0C4A6E">Cốc nước</text>
+      <text x="1132" y="460" text-anchor="middle" font-size="7.2" fill="#0369A1">pH + DS18</text>
+      <text x="1132" y="471" text-anchor="middle" font-size="7.2" font-weight="700" fill="#047857" class="mono">33 / 19</text>
+
+      <text x="1096" y="497" text-anchor="middle" font-size="7.4" font-weight="600" fill="#0369A1">Nắp silicon kín · Đầu nối GX12</text>
+
+      <!-- Mini AWD Tube Model -->
+      <rect x="1032" y="505" width="129" height="58" rx="4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.2"/>
+      <text x="1096" y="518" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0C4A6E">MÔ HÌNH ỐNG AWD MINI</text>
+      <!-- Tube graphic -->
+      <rect x="1044" y="525" width="105" height="16" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="1"/>
+      <rect x="1044" y="525" width="60" height="16" rx="8" fill="#38BDF8" fill-opacity="0.5"/>
+      <line x1="1104" y1="523" x2="1104" y2="543" stroke="#DC2626" stroke-width="1.8"/>
+      <text x="1052" y="536" font-size="7" font-weight="700" fill="#0C4A6E">0 cm</text>
+      <text x="1108" y="536" font-size="7.2" font-weight="700" fill="#DC2626">-15 cm</text>
+      <text x="1096" y="556" text-anchor="middle" font-size="7.2" fill="#334155">Ngưỡng tưới ST25 · Nối đèn/van thử</text>
+
+      <text x="1096" y="575" text-anchor="middle" font-size="7" font-weight="600" fill="#64748B" class="mono">(338,206) · 116×144 · Vách 25mm</text>
+    </g>
+  </g>
+
+  <!-- ======================================================================= -->
+  <!-- BOTTOM LEGEND, WIRE COLOR KEY & SAFETY RULES                            -->
+  <!-- ======================================================================= -->
+  <g id="panel-legend">
+    <rect x="28" y="632" width="1184" height="120" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+
+    <!-- Column 1: Wire Color Legend -->
+    <text x="44" y="652" class="leg-title">CHÚ GIẢI MÀU DÂY &amp; VÙNG</text>
+    <line x1="44" y1="666" x2="74" y2="666" stroke="#DC2626" stroke-width="2.6"/>
+    <text x="82" y="670" class="leg-txt">220V AC / 12V DC / Lệnh thử Relay</text>
+
+    <line x1="44" y1="684" x2="74" y2="684" stroke="#D97706" stroke-width="2.6"/>
+    <text x="82" y="688" class="leg-txt">Nguồn 5V-3A (ESP32, Cam, Quạt, Cảm biến 5V)</text>
+
+    <line x1="44" y1="702" x2="74" y2="702" stroke="#0D9488" stroke-width="2.6"/>
+    <text x="82" y="706" class="leg-txt">Nguồn 3.3V-2A tách riêng (LoRa E32 &amp; Analog)</text>
+
+    <line x1="44" y1="720" x2="74" y2="720" stroke="#2563EB" stroke-width="2.6"/>
+    <text x="82" y="724" class="leg-txt">Sóng RF 433 MHz / UART2 / Cáp HDMI-USB</text>
+
+    <line x1="44" y1="738" x2="74" y2="738" stroke="#7C3AED" stroke-width="2.6"/>
+    <text x="82" y="742" class="leg-txt">Tín hiệu ADC1 (32–36), I2C (21/22), 1-Wire (4/19)</text>
+
+    <!-- Vertical Divider 1 -->
+    <line x1="398" y1="644" x2="398" y2="742" stroke="#CBD5E1" stroke-width="1"/>
+
+    <!-- Column 2: LoRa Address & ST25 Mapping -->
+    <text x="416" y="652" class="leg-title">CẤU HÌNH MẠNG LoRa E32 (CH 0x17 · 9600 bps)</text>
+    <text x="416" y="670" class="leg-txt">• <tspan font-weight="700" fill="#064E3B">MASTER (0x0001):</tspan> GW01, quét vòng 4 Slave, xuất USB WEB_DATA + Wi-Fi</text>
+    <text x="416" y="688" class="leg-txt">• <tspan font-weight="700" fill="#0F766E">NODE1 (0x0011 · 'a'→'A'):</tspan> Khu A (32 ô) · Gắn cố định trên khay Mica</text>
+    <text x="416" y="706" class="leg-txt">• <tspan font-weight="700" fill="#0F766E">NODE2 (0x0012 · 'b'→'B'):</tspan> Khu Thí nghiệm (CT1–CT4) · Gắn cố định</text>
+    <text x="416" y="724" class="leg-txt">• <tspan font-weight="700" fill="#475569">NODE3 (0x0013) &amp; NODE4 (0x0014):</tspan> Khu B &amp; Khu C · Cắm nhanh ngoài vali</text>
+    <text x="416" y="742" class="leg-txt">• <tspan font-weight="700" fill="#0F172A">Gói 9 thông số:</tspan> Nhiệt/Ẩm KK, Ẩm đất, pH, Nhiệt nước, Lux, UV, Gas, PM2.5</text>
+
+    <!-- Vertical Divider 2 -->
+    <line x1="822" y1="644" x2="822" y2="742" stroke="#CBD5E1" stroke-width="1"/>
+
+    <!-- Column 3: Hard Safety & Scientific Integrity Rules -->
+    <text x="840" y="652" class="leg-title" fill="#991B1B">QUY TẮC AN TOÀN ĐIỆN &amp; NGHIỆP VỤ KHCN</text>
+    <text x="840" y="670" class="leg-txt">1. <tspan font-weight="700" fill="#991B1B">Human-in-the-Loop:</tspan> Relay chỉ kích thử thủ công khi cán bộ</text>
+    <text x="852" y="684" class="leg-txt">xã duyệt khuyến nghị AI; tuyệt đối không tự chạy tự động.</text>
+    <text x="840" y="702" class="leg-txt">2. <tspan font-weight="700" fill="#0369A1">An toàn ẩm/điện:</tspan> Cách ly mẫu nước/đất bằng vách Mica</text>
+    <text x="852" y="716" class="leg-txt">25 mm + gioăng; rút khô khay mẫu trước khi đóng vali di chuyển.</text>
+    <text x="840" y="734" class="leg-txt">3. <tspan font-weight="700" fill="#5B21B6">Bảo vệ ESP32:</tspan> Cầu chia áp 5V→3.3V cho ADC1; cấm dùng ADC2.</text>
+  </g>
+</svg>

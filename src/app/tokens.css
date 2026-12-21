@@ -1,0 +1,150 @@
+/* ==========================================================================
+   Luagao ST25 Đồng Tiến — 3-Layer Design System Tokens
+   Layer 1: Primitives -> Layer 2: Semantic -> Layer 3: Component
+   Tuân thủ GEMINI.md: WCAG AA >= 4.5:1, vùng chạm >= 44px/48px, tabular-nums
+   ========================================================================== */
+
+:root {
+  /* --- Layer 1: Primitive Color Palette --- */
+  --rice-950: #0c2d12;
+  --rice-900: #14431a;
+  --rice-800: #1b5e20;
+  --rice-700: #256d29;
+  --rice-600: #2e7d32;
+  --rice-200: #c8e6c9;
+  --rice-100: #e8f5e9;
+  --rice-50: #f2f9f3;
+
+  /* Agri-SCADA Deep Emerald-Slate Command Primitives */
+  --scada-950: #07140c;
+  --scada-900: #0b1f13;
+  --scada-850: #0f291a;
+  --scada-800: #143622;
+  --scada-700: #1c4a2e;
+  --scada-600: #25633e;
+  --scada-border: rgba(167, 243, 208, 0.14);
+  --scada-border-strong: rgba(167, 243, 208, 0.24);
+
+  /* Telemetry Status LEDs */
+  --led-ok: #10b981;
+  --led-warn: #f59e0b;
+  --led-alert: #ef4444;
+  --led-info: #38bdf8;
+
+  --gold-800: #784403;
+  --gold-700: #9a5b04;
+  --gold-600: #b7791f;
+  --gold-500: #d99b26;
+  --gold-400: #f6c445;
+  --gold-300: #fbd36b;
+  --gold-200: #fde68a;
+  --gold-100: #fef5dc;
+  --gold-50: #fffbeb;
+
+  --water-900: #082f49;
+  --water-800: #0c4a6e;
+  --water-700: #0369a1;
+  --water-600: #0284c7;
+  --water-200: #bae6fd;
+  --water-100: #e0f2fe;
+  --water-50: #f0f9ff;
+
+  --brick-800: #991b1b;
+  --brick-700: #b91c1c;
+  --brick-600: #dc2626;
+  --brick-200: #fecaca;
+  --brick-100: #fee2e2;
+  --brick-50: #fef2f2;
+
+  --ink-950: #0f172a;
+  --ink-800: #1e293b;
+  --ink-600: #475569;
+  --ink-500: #64748b;
+  --line-300: #cbd5e1;
+  --line-200: #dce6df;
+  --surface-100: #eaf2ec;
+  --surface-50: #f4f8f5;
+  --surface-0: #ffffff;
+
+  /* --- Layer 2: Semantic Tokens --- */
+  --color-primary: var(--rice-800);
+  --color-primary-hover: var(--rice-900);
+  --color-primary-soft: var(--rice-100);
+  --color-on-primary: var(--surface-0);
+
+  --color-harvest: var(--gold-700);
+  --color-harvest-accent: var(--gold-500);
+  --color-harvest-soft: var(--gold-100);
+
+  --color-water: var(--water-700);
+  --color-water-dark: var(--water-800);
+  --color-water-soft: var(--water-50);
+
+  --color-danger: var(--brick-700);
+  --color-danger-soft: var(--brick-50);
+  --color-danger-border: var(--brick-200);
+
+  --color-bg: var(--surface-50);
+  --color-surface: var(--surface-0);
+  --color-surface-muted: var(--surface-100);
+  --color-text: var(--ink-950);
+  --color-text-secondary: var(--ink-800);
+  --color-text-muted: var(--ink-600);
+  --color-border: var(--line-200);
+  --color-border-strong: var(--line-300);
+
+  /* Operations Monitor Semantic Tokens */
+  --monitor-chrome-bg: var(--scada-900);
+  --monitor-chrome-surface: var(--scada-850);
+  --monitor-chrome-elevated: var(--scada-800);
+  --monitor-chrome-border: var(--scada-border);
+  --monitor-chrome-text: #f0fdf4;
+  --monitor-chrome-muted: #a7c4b2;
+  --monitor-grid-line: rgba(20, 67, 26, 0.055);
+  --monitor-panel-bg: var(--surface-0);
+  --monitor-panel-header: #f3f7f4;
+  --monitor-canvas-bg: #091b10;
+
+  /* --- Spacing, Touch & Motion --- */
+  --touch-min: 44px;
+  --touch-field: 48px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 22px;
+  --shadow-card: 0 1px 2px rgba(11, 31, 19, 0.05), 0 6px 18px rgba(11, 31, 19, 0.06);
+  --shadow-elevated: 0 12px 32px rgba(8, 24, 14, 0.14);
+  --shadow-scada-dark: 0 14px 36px rgba(7, 20, 12, 0.28);
+  --focus-ring: 0 0 0 3px rgba(27, 94, 32, 0.35);
+  --focus-ring-dark: 0 0 0 3px rgba(246, 196, 69, 0.45);
+
+  /* --- Liquid Glass System (Apple visionOS / iOS 26 Translucent Glassmorphism) --- */
+  --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(242, 250, 245, 0.56) 100%);
+  --glass-bg-strong: linear-gradient(145deg, rgba(255, 255, 255, 0.84) 0%, rgba(244, 251, 246, 0.72) 100%);
+  --glass-dark-bg: linear-gradient(135deg, rgba(11, 38, 22, 0.76) 0%, rgba(7, 23, 14, 0.66) 100%);
+  --glass-hud-bg: linear-gradient(155deg, rgba(9, 32, 18, 0.72) 0%, rgba(6, 20, 12, 0.58) 100%);
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --glass-border-subtle: rgba(20, 67, 26, 0.14);
+  --glass-border-dark: rgba(209, 250, 229, 0.26);
+  --glass-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.92), inset 0 -1px 1px rgba(12, 45, 18, 0.06), 0 14px 36px -12px rgba(9, 34, 18, 0.14), 0 2px 8px rgba(9, 34, 18, 0.05);
+  --glass-shadow-dark: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(0, 0, 0, 0.28), 0 18px 42px -12px rgba(4, 18, 10, 0.42);
+  --glass-blur: blur(22px) saturate(185%);
+  --glass-blur-hud: blur(20px) saturate(190%);
+
+  /* --- Layer 3: Component Tokens --- */
+  --nav-height: 64px;
+  --card-bg: var(--color-surface);
+  --card-border: var(--color-border);
+  --btn-primary-bg: var(--color-primary);
+  --btn-primary-hover: var(--color-primary-hover);
+  --btn-primary-fg: var(--color-on-primary);
+  --badge-ok-bg: var(--rice-100);
+  --badge-ok-fg: var(--rice-900);
+  --badge-warn-bg: var(--gold-100);
+  --badge-warn-fg: var(--gold-800);
+  --badge-danger-bg: var(--brick-100);
+  --badge-danger-fg: var(--brick-800);
+  --badge-info-bg: var(--water-100);
+  --badge-info-fg: var(--water-800);
+}

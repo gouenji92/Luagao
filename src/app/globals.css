@@ -1,0 +1,248 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-be-vietnam), "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  summary {
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    box-shadow: var(--focus-ring);
+  }
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.mono-code {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Shared Surface Cards — Liquid Glass (used across /dashboard, /field, /trace) */
+.surface-card {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-panel {
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Agri-SCADA Operations Monitor — Luminous Botanical Ambient Mesh + Liquid Glass */
+.monitor-grid-bg {
+  background-color: #ebf4ee;
+  background-image:
+    radial-gradient(62% 52% at 10% 8%, rgba(16, 185, 129, 0.20) 0%, rgba(16, 185, 129, 0) 68%),
+    radial-gradient(50% 48% at 90% 10%, rgba(246, 196, 69, 0.22) 0%, rgba(246, 196, 69, 0) 66%),
+    radial-gradient(56% 52% at 52% 94%, rgba(56, 189, 248, 0.16) 0%, rgba(56, 189, 248, 0) 70%),
+    radial-gradient(40% 38% at 84% 72%, rgba(46, 125, 50, 0.13) 0%, rgba(46, 125, 50, 0) 68%),
+    linear-gradient(to right, var(--monitor-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--monitor-grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+}
+
+.liquid-header {
+  background: var(--glass-dark-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-border-dark);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.14), 0 12px 32px -10px rgba(4, 18, 10, 0.36);
+}
+
+.scada-panel {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--glass-shadow);
+}
+
+.scada-panel-header {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(235, 246, 239, 0.42) 100%);
+  border-bottom: 1px solid var(--glass-border-subtle);
+}
+
+.scada-dark-panel {
+  background: var(--glass-dark-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-dark);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--glass-shadow-dark);
+  color: var(--monitor-chrome-text);
+}
+
+.liquid-hud {
+  background: var(--glass-hud-bg);
+  -webkit-backdrop-filter: var(--glass-blur-hud);
+  backdrop-filter: var(--glass-blur-hud);
+  border: 1px solid var(--glass-border-dark);
+  box-shadow: var(--glass-shadow-dark);
+  color: var(--monitor-chrome-text);
+}
+
+.liquid-hud :focus-visible {
+  outline-color: var(--gold-400);
+  box-shadow: var(--focus-ring-dark);
+}
+
+.liquid-card-item {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.68) 0%, rgba(244, 251, 246, 0.48) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 14px -6px rgba(9, 34, 18, 0.12), 0 0 0 1px rgba(20, 67, 26, 0.08);
+}
+
+.liquid-card-item:hover {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(242, 250, 245, 0.72) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 8px 20px -8px rgba(9, 34, 18, 0.18), 0 0 0 1px rgba(27, 94, 32, 0.22);
+}
+
+.scada-dark-panel :focus-visible {
+  outline-color: var(--gold-400);
+  box-shadow: var(--focus-ring-dark);
+}
+
+/* Telemetry Status LEDs */
+.led-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.led-ok {
+  background-color: var(--led-ok);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+}
+
+.led-warn {
+  background-color: var(--led-warn);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.24);
+}
+
+.led-alert {
+  background-color: var(--led-alert);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.28);
+}
+
+.led-info {
+  background-color: var(--led-info);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.24);
+}
+
+@keyframes scada-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+}
+
+.led-pulse {
+  animation: scada-pulse 2.2s ease-in-out infinite;
+}
+
+.scada-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(27, 94, 32, 0.28) transparent;
+}
+
+.scada-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scada-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(27, 94, 32, 0.28);
+  border-radius: 9999px;
+}
+
+.touch-target {
+  min-height: var(--touch-min);
+  min-width: var(--touch-min);
+}
+
+.touch-field {
+  min-height: var(--touch-field);
+}
+
+.btn-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  border-radius: var(--radius-md);
+  min-height: var(--touch-min);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: var(--btn-primary-hover);
+}
+
+.btn-secondary {
+  background: var(--glass-bg-strong);
+  color: var(--color-primary);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(27, 94, 32, 0.16);
+  border-radius: var(--radius-md);
+  min-height: var(--touch-min);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: var(--color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

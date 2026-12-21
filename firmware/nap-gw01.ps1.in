@@ -1,0 +1,71 @@
+param([string]$Port, [switch]$ConfigureOnly, [switch]$CheckOnly)
+$ErrorActionPreference = 'Stop'
+$tool = Get-ChildItem "$env:LOCALAPPDATA\Arduino15\packages\esp32\tools\esptool_py\*\esptool.exe" |
+    Sort-Object LastWriteTime -Descending | Select-Object -First 1
+if (!$tool -and !$ConfigureOnly) { throw 'Install ESP32 boards from Espressif in Arduino IDE first.' }
+$encoded = [IO.File]::ReadLines($PSCommandPath) | Select-Object -Last 1
+$bytes = [Convert]::FromBase64String($encoded.Substring(1))
+$hash = [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($bytes)).Replace('-','')
+if ($hash -ne '__HASH__') { throw 'Firmware checksum mismatch' }
+if ($CheckOnly) { Write-Output "GW01 ESP32 image OK: $($bytes.Length) bytes"; return }
+if (!$Port) {
+    [IO.Ports.SerialPort]::GetPortNames()
+    $Port = Read-Host 'Cong USB cua ESP32 Master (vi du COM5)'
+}
+if ($Port -notmatch '^COM[0-9]+$') { throw 'Invalid COM port' }
+if (!$ConfigureOnly) {
+    $info = & $tool.FullName --port $Port flash-id | Out-String
+    if ($LASTEXITCODE -ne 0 -or $info -notmatch 'ESP32-(D0WD|U4WDH)' -or $info -notmatch 'Detected flash size: 4MB') {
+        throw 'Khong xac nhan duoc ESP32 classic 4MB. Dung truoc khi ghi.'
+    }
+}
+$ssid = Read-Host 'Ten Wi-Fi 2.4 GHz'
+$wifi = Read-Host 'Mat khau Wi-Fi' -AsSecureString
+$pwdText = [Net.NetworkCredential]::new('wifi',$wifi).Password
+if ([Text.Encoding]::UTF8.GetByteCount($ssid) -notin 1..32 -or [Text.Encoding]::UTF8.GetByteCount($pwdText) -notin 8..63) {
+    throw 'Kiem tra SSID va mat khau Wi-Fi (8-63 byte)'
+}
+$credPath = Join-Path $PSScriptRoot '..\.firebase\master01.clixml'
+if (Test-Path -LiteralPath $credPath) {
+    $cred = Import-Clixml -LiteralPath $credPath
+    $devicePassword = $cred.GetNetworkCredential().Password
+} else {
+    $inputSecret = Read-Host 'Mat khau Firebase cua Master GW01' -AsSecureString
+    $devicePassword = [Net.NetworkCredential]::new('master',$inputSecret).Password
+}
+$cfg = Invoke-RestMethod -Uri 'https://luast25-vlu.web.app/__/firebase/init.json' -TimeoutSec 15
+if ($cfg.projectId -ne 'luast25-vlu' -or !$cfg.apiKey -or $devicePassword.Length -lt 20) { throw 'Invalid Firebase configuration' }
+$data = @{ssid=$ssid;wifi=$pwdText;email='master01@luast25-vlu.invalid';password=$devicePassword;key=$cfg.apiKey} | ConvertTo-Json -Compress
+if (!$ConfigureOnly) {
+    if ((Read-Host "Ghi de firmware va cau hinh cu tren $Port. Go NAP de xac nhan") -cne 'NAP') { return }
+    $image = Join-Path $PSScriptRoot ('GW01-' + [guid]::NewGuid().ToString('N') + '.bin')
+    try {
+        [IO.File]::WriteAllBytes($image,$bytes)
+        & $tool.FullName --chip esp32 --port $Port --baud 460800 write-flash 0x0 $image
+        if ($LASTEXITCODE -ne 0) { throw 'Ghi flash that bai' }
+    } finally {
+        if (Test-Path -LiteralPath $image) { Remove-Item -LiteralPath $image }
+    }
+    Start-Sleep -Seconds 3
+}
+$serial = [IO.Ports.SerialPort]::new($Port,9600)
+$serial.Encoding = [Text.UTF8Encoding]::new($false)
+$serial.ReadTimeout = 1000
+$serial.WriteTimeout = 3000
+try {
+    $serial.Open()
+    $deadline = [datetime]::UtcNow.AddSeconds(45)
+    $sent = $false
+    while ([datetime]::UtcNow -lt $deadline) {
+        try { $line = $serial.ReadLine().Trim() } catch [TimeoutException] { continue }
+        if (!$sent -and ($line -eq 'GW01:SETUP' -or $line -match '^INFO: (POLLING NODE|CYCLE COMPLETED|ESP32 MASTER STARTED)')) {
+            $serial.WriteLine('GW01:' + $data)
+            $sent = $true
+        }
+        if ($line -eq 'GW01:SAVED') { Write-Output 'Da luu cau hinh GW01. Kiem tra nhat ky tren web.'; return }
+        if ($line -eq 'GW01:INVALID') { throw 'ESP32 tu choi cau hinh' }
+    }
+    throw 'Chua nhan xac nhan cau hinh. Thu lai voi -ConfigureOnly.'
+} finally {
+    $serial.Dispose()
+}

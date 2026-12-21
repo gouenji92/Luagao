@@ -1,0 +1,18 @@
+{
+  "name": "Luagao ST25 Đồng Tiến — Hạt gạo tôi trồng",
+  "short_name": "Luagao ST25",
+  "description": "Hệ thống thu thập dữ liệu đồng ruộng, AI hỗ trợ quyết định có cán bộ duyệt và truy xuất QR lúa ST25 tại xã Đồng Tiến, Hà Tĩnh.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAF7",
+  "theme_color": "#1B5E20",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

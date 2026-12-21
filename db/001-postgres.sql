@@ -1,0 +1,9 @@
+CREATE OR REPLACE FUNCTION reject_overwrite() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN RAISE EXCEPTION 'append-only'; END;
+$$;
+CREATE OR REPLACE TRIGGER measurements_immutable BEFORE UPDATE OR DELETE OR TRUNCATE ON measurements
+FOR EACH STATEMENT EXECUTE FUNCTION reject_overwrite();
+CREATE OR REPLACE TRIGGER approval_audit_logs_immutable BEFORE UPDATE OR DELETE OR TRUNCATE ON approval_audit_logs
+FOR EACH STATEMENT EXECUTE FUNCTION reject_overwrite();
+CREATE OR REPLACE TRIGGER financial_ledger_immutable BEFORE UPDATE OR DELETE OR TRUNCATE ON financial_ledger
+FOR EACH STATEMENT EXECUTE FUNCTION reject_overwrite();
